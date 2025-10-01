@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Esempio Modulo 2</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+        }
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+        .header h1 {
+            margin: 0 0 10px 0;
+            font-size: 28px;
+        }
+        .header p {
+            margin: 0;
+            opacity: 0.9;
+            font-size: 14px;
+        }
+        .esempio-badge {
+            display: inline-block;
+            background: #28a745;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+        .info-box {
+            background: #e3f2fd;
+            border-left: 4px solid #2196f3;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+        }
+        .info-box h3 {
+            margin: 0 0 10px 0;
+            color: #1976d2;
+            font-size: 16px;
+        }
+        .table-container {
+            overflow-x: auto;
+            margin-bottom: 30px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 8px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 11px;
+            position: sticky;
+            top: 0;
+        }
+        td {
+            padding: 10px 8px;
+            border: 1px solid #e0e0e0;
+            vertical-align: top;
+        }
+        tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+        tr:hover {
+            background-color: #e8eaf6;
+        }
+        .col-famiglia {
+            width: 12%;
+            font-weight: bold;
+            background-color: #f0f0f0;
+        }
+        .col-pericoli {
+            width: 25%;
+        }
+        .col-presente {
+            width: 5%;
+            text-align: center;
+        }
+        .col-assente {
+            width: 5%;
+            text-align: center;
+        }
+        .col-riferimenti {
+            width: 20%;
+            font-size: 11px;
+        }
+        .col-esempi {
+            width: 33%;
+            font-size: 11px;
+        }
+        .checkbox {
+            width: 18px;
+            height: 18px;
+            accent-color: #667eea;
+        }
+        .presente-mark {
+            color: #d32f2f;
+            font-weight: bold;
+            font-size: 16px;
+        }
+        .assente-mark {
+            color: #388e3c;
+            font-weight: bold;
+            font-size: 16px;
+        }
+        .note-box {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 5px;
+        }
+        .note-box h3 {
+            margin: 0 0 10px 0;
+            color: #856404;
+            font-size: 16px;
+        }
+        .note-box ul {
+            margin: 10px 0;
+            padding-left: 20px;
+        }
+        .note-box li {
+            margin: 5px 0;
+            color: #856404;
+        }
+        ul {
+            margin: 5px 0;
+            padding-left: 15px;
+        }
+        li {
+            margin: 2px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>MODULO N. 2</h1>
+            <p>INDIVIDUAZIONE DEI PERICOLI PRESENTI IN AZIENDA</p>
+        </div>
+
+        <span class="esempio-badge">ESEMPIO: PANIFICIO ARTIGIANALE</span>
+
+        <div class="info-box">
+            <h3>Istruzioni per la compilazione</h3>
+            <p><strong>Barrare con ✓ la casella corrispondente:</strong></p>
+            <p>• Colonna 3: Pericolo PRESENTE in azienda</p>
+            <p>• Colonna 4: Pericolo NON presente in azienda</p>
+            <p><strong>IMPORTANTE:</strong> Compilare per TUTTI i pericoli elencati. Se presenti pericoli non elencati, aggiungerli nella riga "ALTRO" in fondo alla tabella. Per gestione elettronica, si consiglia di riportare solo i pericoli presenti.</p>
+        </div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th class="col-famiglia">1. FAMIGLIA DI PERICOLI</th>
+                        <th class="col-pericoli">2. PERICOLI</th>
+                        <th class="col-presente">3. PRESENTI</th>
+                        <th class="col-assente">4. NON PRESENTI</th>
+                        <th class="col-riferimenti">5. RIFERIMENTI LEGISLATIVI</th>
+                        <th class="col-esempi">6. ESEMPI DI INCIDENTI E CRITICITÀ</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- LUOGHI DI LAVORO -->
+                    <tr>
+                        <td class="col-famiglia" rowspan="8">Luoghi di lavoro:<br>- al chiuso<br>- all'aperto<br><br>(N.B.: Considerare lavoratori disabili art.63 comma 2-3)</td>
+                        <td>Stabilità e solidità delle strutture</td>
+                        <td class="col-presente"><span class="assente-mark">-</span></td>
+                        <td class="col-assente"><span class="presente-mark">✓</span></td>
+                        <td class="col-riferimenti">D.Lgs. 81/08 s.m.i. (Allegato IV)</td>
+                        <td class="col-esempi">• Crollo di pareti o solai per cedimenti strutturali<br>• Crollo di strutture causate da urti con mezzi aziendali</td>
+                    </tr>
+                    <tr>
+                        <td>Altezza, cubatura, superficie</td>
+                        <td class="col-presente"><span class="presente-mark">✓</span></td>
+                        <td class="col-assente"><span class="assente-mark">-</span></td>
+                        <td class="col-riferimenti">D.Lgs. 81/08 s.m.i. (Allegato IV) e normativa locale vigente</td>
+                        <td class="col-esempi">• Mancata salubrità o ergonomicità legate ad insufficienti dimensioni degli ambienti</td>
+                    </tr>
+                    <tr>
+                        <td>Pavimenti, muri, soffitti, finestre e lucernari, banchine e rampe di carico</td>
+                        <td class="col-presente"><span class="presente-mark">✓</span></td>
+                        <td class="col-assente"><span class="assente-mark">-</span></td>
+                        <td class="col-riferimenti">D.Lgs. 81/08 s.m.i. (Allegato IV)</td>
+                        <td class="col-esempi">• Cadute dall'alto<br>• Cadute in piano<br>• Cadute in profondità<br>• Urti</td>
+                    </tr>
+                    <tr>
+                        <td>Vie di circolazione interne ed esterne</td>
+                        <td class="col-presente"><span class="presente-mark">✓</span></td>
+                        <td class="col-assente"><span class="assente-mark">-</span></td>
+                        <td class="col-riferimenti">D.Lgs. 81/08 s.m.i. (Allegato IV)</td>
+                        <td class="col-esempi">• Cadute dall'alto<br>• Cadute in piano<br>• Contatto con mezzi in movimento<br>• Caduta di materiali</td>
+                    </tr>
+                    <tr>
+                        <td>Vie e uscite di emergenza</td>
+                        <td class="col-presente"><span class="presente-mark">✓</span></td>
+                        <td class="col-assente"><span class="assente-mark">-</span></td>
+                        <td class="col-riferimenti">D.Lgs. 81/08 s.m.i. (Allegato IV); DM 10/03/98; D.M. 2/9/2021</td>
+                        <td class="col-esempi">• Vie di esodo non facilmente fruibili</td>
+                    </tr>
+                    <tr>
+                        <td>Microclima</td>
+                        <td class="col-presente"><span class="presente-mark">✓</span></td>
+                        <td class="col-assente"><span class="assente-mark">-</span></td>
+                        <td class="col-riferimenti">D.Lgs. 81/08 s.m.i. (Allegato IV)</td>
+                        <td class="col-esempi">• Esposizione a condizioni microclimatiche non confortevoli<br>• Carenza di areazione naturale e/o forzata</td>
+                    </tr>
+                    <tr>
+                        <td>Illuminazione naturale e artificiale</td>
+                        <td class="col-presente"><span class="presente-mark">✓</span></td>
+                        <td class="col-assente"><span class="assente-mark">-</span></td>
+                        <td class="col-riferimenti">D.Lgs. 81/08 s.m.i. (Allegato IV); DM 10/03/98; D.M. 2/9/2021</td>
+                        <td class="col-esempi">• Carenza di illuminazione naturale<br>• Abbagliamento<br>• Affaticamento visivo<br>• Urti e cadute<br>• Difficoltà nell'esodo</td>
+                    </tr>
+                    <tr>
+                        <td>Servizi igienico-assistenziali</td>
+                        <td class="col-presente"><span class="presente-mark">✓</span></td>
+                        <td class="col-assente"><span class="assente-mark">-</span></td>
+                        <td class="col-riferimenti">D.Lgs. 81/08 s.m.i. (Allegato IV); Normativa locale vigente</td>
+                        <td class="col-esempi">• Scarse condizioni di igiene<br>• Numero e dimensioni inadeguati</td>
+                    </tr>
+
+                    <!-- IMPIANTI DI SERVIZIO -->
+                    <tr>
+                        <td class="col-famiglia" rowspan="4">Impianti di servizio</td>
+                        <td>Impianti elettrici (circuiti, cabine, fotovoltaico, gruppi elettrogeni, ecc.)</td>
+                        <td class="col-presente"><span class="presente-mark">✓</span></td>
+                        <td class="col-assente"><span class="assente-mark">-</span></td>
+                        <td class="col-riferimenti">D.Lgs. 81/08 s.m.i. (Tit. III capo III); DM 37/08; DPR 462/01</td>
+                        <td class="col-esempi">• Incidenti di natura elettrica (folgorazione, incendio, innesco di esplosioni)</td>
+                    </tr>
+                    <tr>
+                        <td>Impianti di riscaldamento, climatizzazione, condizionamento</td>
+                        <td class="col-presente"><span class="presente-mark">✓</span></td>
+                        <td class="col-assente"><span class="assente-mark">-</span></td>
+                        <td class="col-riferimenti">D.Lgs. 81/08 s.m.i. (Tit. III capo I e III); DM 37/08; D.Lgs. 17/10</td>
+                        <td class="col-esempi">• Incidenti di natura elettrica<br>• Scoppio apparecchiature in pressione<br>• Incendio ed esplosione<br>• Emissione di inquinanti</td>
+                    </tr>
+                    <tr>
+                        <td>Impianti idrici e sanitari</td>
+                        <td class="col-presente"><span class="presente-mark">✓</span></td>
+                        <td class="col-assente"><span class="assente-mark">-</span></td>
+                        <td class="col-riferimenti">D.Lgs. 81/08 s.m.i. (Tit. III capo I); DM 37/08</td>
+                        <td class="col-esempi">• Esposizione ad agenti biologici<br>• Scoppio di apparecchiature in pressione</td>
+                    </tr>
+                    <tr>
+                        <td>Impianti di distribuzione e utilizzazione di gas</td>
+                        <td class="col-presente"><span class="presente-mark">✓</span></td>
+                        <td class="col-assente"><span class="assente-mark">-</span></td>
+                        <td class="col-riferimenti">D.Lgs. 81/08 s.m.i. (Tit. III capo I e III); DM 37/08; Legge 1083/71</td>
+                        <td class="col-esempi">• Incendio ed esplosione<br>• Scoppio apparecchiature in pressione<br>• Emissione di inquinanti</td>
+                    </tr>
+
+                    <!-- ATTREZZATURE DI LAVORO - MACCHINE FISSE -->
+                    <tr>
+                        <td class="col-famiglia" rowspan="3">Attrezzature di lavoro - Impianti di produzione, macchinari fissi</td>
+                        <td>Apparecchi e impianti in pressione (compressori, autoclavi, ecc.)</td>
+                        <td class="col-presente"><span class="assente-mark">-</span></td>
+                        <td class="col-assente"><span class="presente-mark">✓</span></td>
+                        <td class="col-riferimenti">D.Lgs. 81/08 s.m.i. (Tit. III capo I); D.Lgs. 17/2010</td>
+                        <td class="col-esempi">• Scoppio di apparecchiature in pressione<br>• Getto di fluidi e proiezione di oggetti</td>
+                    </tr>
+                    <tr>
+                        <td>Impianti e apparecchi termici fissi (forni per panificazione, forni per trattamenti termici)</td>
+                        <td class="col-presente"><span class="presente-mark">✓</span></td>
+                        <td class="col-assente"><span class="assente-mark">-</span></td>
+                        <td class="col-riferimenti">D.Lgs. 81/08 s.m.i. (Tit. III capo I e III); D.Lgs. 17/2010</td>
+                        <td class="col-esempi">• Contatto con superfici calde<br>• Incendio ed esplosione<br>• Ustioni<br>• Emissione di inquinanti</td>
+                    </tr>
+                    <tr>
+                        <td>Macchine fisse (impastatrici, formatrici, spezzatrici, planetarie, ecc.)</td>
+                        <td class="col-presente"><span class="presente-mark">✓</span></td>
+                        <td class="col-assente"><span class="assente-mark">-</span></td>
+                        <td class="col-riferimenti">D.Lgs. 81/08 s.m.i. (Tit. III capo I e III); D.Lgs. 17/2010</td>
+                        <td class="col-esempi">• Incidenti di natura meccanica (urti, tagli, trascinamento, schiacciamenti)<br>• Incidenti di natura elettrica</td>
+                    </tr>
+
+                    <!-- ATTREZZATURE PORTATILI -->
+                    <tr>
+                        <td class="col-famiglia" rowspan="3">Attrezzature di lavoro - Apparecchi portatili ed elettrici</td>
+                        <td>Apparecchiature informatiche e da ufficio (PC, stampanti, fotocopiatrice)</td>
+                        <td class="col-presente"><span class="presente-mark">✓</span></td>
+                        <td class="col-assente"><span class="assente-mark">-</span></td>
+                        <td class="col-riferimenti">D.Lgs. 81/08 s.m.i. (Tit. III capo III)</td>
+                        <td class="col-esempi">• Incidenti di natura elettrica</td>
+                    </tr>
+                    <tr>
+                        <td>Utensili portatili elettrici (trapano, avvitatore, ecc.)</td>
+                        <td class="col-presente"><span class="presente-mark">✓</span></td>
+                        <td class="col-assente"><span class="assente-mark">-</span></td>
+                        <td class="col-riferimenti">D.Lgs. 81/08 s.m.i. (Tit. III capo I e III); D.Lgs. 17/2010</td>
+                        <td class="col-esempi">• Incidenti di natura meccanica<br>• Incidenti di natura elettrica<br>• Scarsa ergonomia</td>
+                    </tr>
+                    <tr>
+                        <td>Elettrodomestici (frigoriferi, forni a microonde, ecc.)</td>
+                        <td class="col-presente"><span class="presente-mark">✓</span></td>
+                        <td class="col-assente"><span class="assente-mark">-</span></td>
+                        <td class="col-riferimenti">D.Lgs. 81/08 s.m.i. (Tit. III capo I e III); D.Lgs. 17/2010</td>
+                        <td class="col-esempi">• Incidenti di natura elettrica<br>• Incidenti di natura meccanica</td>
+                    </tr>
+
+                    <!-- UTENSILI MANUALI -->
+                    <tr>
+                        <td class="col-famiglia">Attrezzature di lavoro - Utensili manuali</td>
+                        <td>Martello, pinza, taglierino, coltelli, spatole, ecc.</td>
+                        <td class="col-presente"><span class="presente-mark">✓</span></td>
+                        <td class="col-assente"><span class="assente-mark">-</span></td>
+                        <td class="col-riferimenti">D.Lgs. 81/08 s.m.i. (Titolo III capo I)</td>
+                        <td class="col-esempi">• Incidenti di natura meccanica (tagli, contusioni, punture)</td>
+                    </tr>
+
+                    <!-- LAVORO AL VIDEOTERMINALE -->
+                    <tr>
+                        <td class="col-famiglia">Lavoro al videoterminale</td>
+                        <td>Lavoro al videoterminale</td>
+                        <td class="col-presente"><span class="presente-mark">✓</span></td>
+                        <td class="col-assente"><span class="assente-mark">-</span></td>
+                        <td class="col-riferimenti">D.Lgs. 81/08 s.m.i. (Titolo VII; Allegato XXXIV)</td>
+                        <td class="col-esempi">• Posture incongrue, movimenti ripetitivi<br>• Ergonomia del posto di lavoro<br>• Affaticamento visivo</td>
+                    </tr>
+
+                    <!-- AGENTI FISICI -->
+                    <tr>
+                        <td class="col-famiglia" rowspan="2">Agenti fisici</td>
+                        <td>Rumore</td>
+                        <td class="col-presente"><span class="presente-mark">✓</span></td>
+                        <td class="col-assente"><span class="assente-mark">-</span></td>
+                        <td class="col-riferimenti">D.Lgs. 81/08 s.m.i. (Titolo VIII, Capo I e II)</td>
+                        <td class="col-esempi">• Ipoacusia<br>• Difficoltà di comunicazione<br>• Stress psicofisico</td>
+                    </tr>
+                    <tr>
+                        <td>Microclima di ambienti severi (caldo/freddo)</td>
+                        <td class="col-presente"><span class="presente-mark">✓</span></td>
+                        <td class="col-assente"><span class="assente-mark">-</span></td>
+                        <td class="col-riferimenti">D.Lgs. 81/08 s.m.i. (Titolo VIII, Capo I)</td>
+                        <td class="col-esempi">• Colpo di calore (zona forni)<br>• Stress termico</td>
+                    </tr>
+
+                    <!-- SOSTANZE PERICOLOSE -->
+                    <tr>
+                        <td class="col-famiglia">Sostanze pericolose</td>
+                        <td>Agenti chimici (comprese le polveri - farine)</td>
+                        <td class="col-presente"><span class="presente-mark">✓</span></td>
+                        <td class="col-assente"><span class="assente-mark">-</span></td>
+                        <td class="col-riferimenti">D.Lgs. 81/08 s.m.i. (Titolo IX, Capo I; Allegato IV punto 2)</td>
+                        <td class="col-esempi">• Esposizione per contatto, ingestione o inalazione (polveri di farina, detergenti)<br>• Reazioni allergiche</td>
+                    </tr>
+
+                    <!-- AGENTI BIOLOGICI -->
+                    <tr>
+                        <td class="col-famiglia">Agenti biologici</td>
+                        <td>Virus, batteri, microrganismi</td>
+                        <td class="col-presente"><span class="presente-mark">✓</span></td>
+                        <td class="col-assente"><span class="assente-mark">-</span></td>
+                        <td class="col-riferimenti">D.Lgs. 81/08 s.m.i. (Titolo X)</td>
+                        <td class="col-esempi">• Esposizione per contatto (manipolazione alimenti, contatto con pubblico)</td>
+                    </tr>
+
+                    <!-- INCENDIO -->
+                    <tr>
+                        <td class="col-famiglia">Incendio</td>
+                        <td>Presenza di sostanze combustibili, infiammabili e condizioni di innesco</td>
+                        <td class="col-presente"><span class="presente-mark">✓</span></td>
+                        <td class="col-assente"><span class="assente-mark">-</span></td>
+                        <td class="col-riferimenti">D.Lgs. 81/08 s.m.i. (Titolo I, Capo III, sez. VI); D.M. 2/9/2021; DPR 151/2011</td>
+                        <td class="col-esempi">• Incendio (forni, impianto gas, materiali combustibili)<br>• Esplosioni</td>
+                    </tr>
+
+                    <!-- FATTORI ORGANIZZATIVI -->
+                    <tr>
+                        <td class="col-famiglia">Fattori organizzativi</td>
+                        <td>Stress lavoro-correlato</td>
+                        <td class="col-presente"><span class="presente-mark">✓</span></td>
+                        <td class="col-assente"><span class="assente-mark">-</span></td>
+                        <td class="col-riferimenti">D.Lgs. 81/08 s.m.i. (art. 28, comma 1-bis); Accordo europeo 8/10/2004</td>
+                        <td class="col-esempi">• Numerosi infortuni/assenze<br>• Calo d'attenzione<br>• Affaticamento<br>• Lavoro notturno</td>
+                    </tr>
+
+                    <!-- CONDIZIONI DI LAVORO PARTICOLARI -->
+                    <tr>
+                        <td class="col-famiglia">Condizioni di lavoro particolari</td>
+                        <td>Lavoro notturno, straordinari</td>
+                        <td class="col-presente"><span class="presente-mark">✓</span></td>
+                        <td class="col-assente"><span class="assente-mark">-</span></td>
+                        <td class="col-riferimenti">D.Lgs. 81/08 s.m.i. art. 15, comma 1, lett. a)</td>
+                        <td class="col-esempi">• Incidenti causati da affaticamento<br>• Produzione notturna nel settore panificazione</td>
+                    </tr>
+
+                    <!-- INTERAZIONE CON PERSONE -->
+                    <tr>
+                        <td class="col-famiglia">Pericoli connessi all'interazione con persone</td>
+                        <td>Attività a contatto con il pubblico (vendita)</td>
+                        <td class="col-presente"><span class="presente-mark">✓</span></td>
+                        <td class="col-assente"><span class="assente-mark">-</span></td>
+                        <td class="col-riferimenti">D.Lgs. 81/08 s.m.i. art. 15, comma 1, lett. a)</td>
+                        <td class="col-esempi">• Aggressioni fisiche e verbali<br>• Rapine</td>
+                    </tr>
+
+                    <!-- MOVIMENTAZIONE MANUALE CARICHI -->
+                    <tr>
+                        <td class="col-famiglia" rowspan="3">Movimentazione manuale dei carichi</td>
+                        <td>Posture incongrue</td>
+                        <td class="col-presente"><span class="presente-mark">✓</span></td>
+                        <td class="col-assente"><span class="assente-mark">-</span></td>
+                        <td class="col-riferimenti">D.Lgs. 81/08 s.m.i. (Titolo VI; Allegato XXXIII)</td>
+                        <td class="col-esempi">• Prolungata assunzione di postura incongrua (lavoro al banco, uso forni)</td>
+                    </tr>
+                    <tr>
+                        <td>Movimenti ripetitivi</td>
+                        <td class="col-presente"><span class="presente-mark">✓</span></td>
+                        <td class="col-assente"><span class="assente-mark">-</span></td>
+                        <td class="col-riferimenti">D.Lgs. 81/08 s.m.i. (Titolo VI; Allegato XXXIII)</td>
+                        <td class="col-esempi">• Elevata frequenza dei movimenti (formatura pane, confezionamento)</td>
+                    </tr>
+                    <tr>
+                        <td>Sollevamento e spostamento di carichi</td>
+                        <td class="col-presente"><span class="presente-mark">✓</span></td>
+                        <td class="col-assente"><span class="assente-mark">-</span></td>
+                        <td class="col-riferimenti">D.Lgs. 81/08 s.m.i. (Titolo VI; Allegato XXXIII)</td>
+                        <td class="col-esempi">• Sforzi eccessivi (sacchi farina 25 kg, teglie)<br>• Movimenti bruschi</td>
+                    </tr>
+
+                    <!-- ALTRO -->
+                    <tr>
+                        <td class="col-famiglia">ALTRO</td>
+                        <td colspan="5" style="font-style: italic; color: #666;">Inserire qui eventuali altri pericoli specifici identificati e non presenti nell'elenco sopra</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+              <div class="note-box">
+            <h3>📋 Note importanti per la compilazione del Modulo 2</h3>
+            <ul>
+                <li><strong>Completezza:</strong> Barrare TUTTE le voci presenti nella checklist. Non lasciare righe non compilate.</li>
+                <li><strong>Solo pericoli presenti:</strong> Per una gestione più efficiente del documento in formato elettronico, si consiglia di riportare solo i pericoli effettivamente presenti in azienda.</li>
+                <li><strong>Pericoli specifici:</strong> Se si identificano pericoli non elencati nella tabella standard, aggiungerli nella riga "ALTRO" specificando famiglia di appartenenza, riferimenti normativi ed esempi di criticità.</li>
+                <li><strong>Coerenza con Modulo 1.2:</strong> I pericoli individuati devono essere coerenti con quanto descritto nelle lavorazioni aziendali (ciclo produttivo, attrezzature, materiali).</li>
+                <li><strong>Riferimenti normativi:</strong> La colonna 5 contiene i principali riferimenti legislativi. Per approfondimenti specifici consultare il testo completo delle norme citate.</li>
+                <li><strong>Esempi di incidenti:</strong> La colonna 6 fornisce esempi orientativi. Considerare anche eventi specifici che potrebbero verificarsi nella propria realtà aziendale.</li>
+                <li><strong>Più cicli lavorativi:</strong> Se l'azienda ha più cicli lavorativi diversi, è possibile compilare un Modulo 2 per ogni ciclo oppure un unico modulo completo.</li>
+                <li><strong>Cantieri temporanei:</strong> Per cantieri temporanei e mobili non si applica il DVR standardizzato ma il Titolo IV del D.Lgs. 81/08 (PSC, POS, ecc.).</li>
+            </ul>
+        </div>
+
+        <div class="info-box" style="margin-top: 30px;">
+            <h3>🔍 Come utilizzare questo modulo</h3>
+            <p><strong>Passo 1:</strong> Leggere attentamente ogni famiglia di pericoli e i relativi pericoli specifici</p>
+            <p><strong>Passo 2:</strong> Confrontare con le attività descritte nel Modulo 1.2 (lavorazioni, attrezzature, materiali)</p>
+            <p><strong>Passo 3:</strong> Barrare "PRESENTI" se il pericolo esiste in azienda, "NON PRESENTI" in caso contrario</p>
+            <p><strong>Passo 4:</strong> Verificare i riferimenti normativi e gli esempi di incidenti per ogni pericolo presente</p>
+            <p><strong>Passo 5:</strong> I pericoli barrati come "PRESENTI" saranno poi oggetto di valutazione nel Modulo 3</p>
+        </div>
+
+        <div class="note-box" style="background: #e8f5e9; border-left-color: #4caf50; margin-top: 20px;">
+            <h3 style="color: #2e7d32;">✅ Riepilogo pericoli presenti in questo esempio</h3>
+            <p style="color: #2e7d32;"><strong>Totale pericoli identificati: 22</strong></p>
+            <ul style="color: #2e7d32;">
+                <li>Luoghi di lavoro: 7 pericoli</li>
+                <li>Impianti di servizio: 4 pericoli</li>
+                <li>Attrezzature di lavoro: 7 pericoli</li>
+                <li>Agenti fisici: 2 pericoli</li>
+                <li>Sostanze pericolose: 1 pericolo</li>
+                <li>Agenti biologici: 1 pericolo</li>
+                <li>Incendio: 1 pericolo</li>
+                <li>Fattori organizzativi: 1 pericolo</li>
+                <li>Condizioni particolari: 1 pericolo</li>
+                <li>Interazione con persone: 1 pericolo</li>
+                <li>Movimentazione manuale carichi: 3 pericoli</li>
+            </ul>
+            <p style="color: #2e7d32;"><strong>Questi pericoli saranno valutati nel dettaglio nel MODULO 3</strong></p>
+        </div>
+    </div>
+</body>
+</html>
